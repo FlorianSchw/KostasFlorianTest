@@ -1,0 +1,99 @@
+# Analysis plan for the DataSHIELD analysis scripts workflow
+# (datashield-analysis-suggest.yml). Describe your analysis here; each
+# change to this file drafts or updates starter scripts in R/, tested on
+# mock data, and proposes them as a pull request.
+#
+# The content of this file is sent to the Claude API to draft your
+# scripts. Don't put anything confidential here. Your data, credentials
+# and your login file are never sent.
+#
+# Two parts:
+# - the CORE (symbol, studies) describes your setup; it is checked
+#   before anything else runs; the variables come from
+#   config/variables.yml (initVariables()), and the mock data is built
+#   from them;
+# - the STEPS describe the analysis, in order; each becomes one script
+#   (02_..., 03_...). Only a title is required; write the rest the way you
+#   would explain it to a colleague.
+#
+# This example uses the CNSIM demo data on the demo servers in
+# R/01_DS_Login.R. Replace it with your own setup and analysis.
+
+# ---- CORE --------------------------------------------------------------
+
+project:
+  title: "BMI and diabetes in three cohorts"
+  question: >
+    Is higher BMI associated with a history of diabetes, independent of
+    sex and cholesterol?
+
+symbol: D                         # as assigned in 01_DS_Login.R
+
+studies: [DEMO_OBIBA_1, DEMO_OBIBA_2, DEMO_OBIBA_3]  # server names as in 01_DS_Login.R
+
+# The server packages installed on the studies, with their versions in
+# quotes, declared once for all of them. initPlanPackages(datasources = conns)
+# writes both entries from your servers.
+packages: {dsBase: "6.3.2"}
+# Only if a study has other packages or versions: they add to the ones
+# above, or replace a version, for that study only.
+# study-specific-packages:
+#   DEMO_OBIBA_3: {dsBase: "6.3.0", dsMediation: "0.1.0"}
+
+package-catalogue: https://packages.datashield.org/packages.json
+
+# Which other DataSHIELD packages may be suggested for steps your study
+# servers can't do yet, by their status in the catalogue: production,
+# development, unknown (no status given), retired. Default: [production].
+# Add development if you'd consider packages that are still being built.
+package-status: [production]
+
+# Mock data for the test run: `plan` (default) generates it from this
+# file. Or name a folder under utils/mock_data with your own, made by
+# initMockData() (one <server>.rda per study). Mock data built from your
+# servers' aggregates is closer to reality; whether the workflow may use
+# it is your choice.
+mock-data: plan
+
+# The variables (names, types, categories or ranges, studies) aren't
+# listed here: they come only from config/variables.yml, which
+# initVariables(datasources = conns) writes from your servers, or you
+# write by hand in the same format. Run it before your first push, or the
+# workflow stops with "no variables found". Roles such as outcome or
+# exposure go into the steps.
+
+# ---- STEPS (free) ------------------------------------------------------
+
+steps:
+  - id: data_management
+    title: Data management
+    description: >
+      Derive BMI categories from PM_BMI_CONTINUOUS (<25, 25-<30, >=30).
+      Create a complete-case subset for outcome, exposure and confounders.
+
+  - id: descriptives
+    title: Descriptive statistics
+    description: >
+      Table 1 with all variables, overall and by DIS_DIAB, per study and
+      pooled. Number of missing values per variable and study.
+    outputs: ["Table 1 as CSV"]
+
+  - id: main_model                # stage 2
+    title: Main model
+    model: logistic
+    outcome: DIS_DIAB
+    exposure: PM_BMI_CONTINUOUS
+    adjust: [GENDER, LAB_TSC, MEDI_LPD]
+    pooling: [pooled, study-level meta-analysis]
+    outputs:
+      - "Model estimates (OR, 95% CI) as CSV"
+      - "Forest plot of the BMI estimate from the study-level models"
+
+  - id: sensitivity
+    title: Sensitivity analysis
+    description: "Main model without MEDI_LPD."
+    # studies: [DEMO_OBIBA_1, DEMO_OBIBA_2]   # only these studies (default: all)
+
+  - id: figures                   # stage 3
+    title: Figures
+    description: "Histogram of BMI per study."

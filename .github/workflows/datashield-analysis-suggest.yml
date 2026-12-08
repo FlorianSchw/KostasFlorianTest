@@ -1,0 +1,23 @@
+name: DataSHIELD Analysis Suggestions
+
+on:
+  push:
+    paths: ['config/analysis-plan.yml', 'config/variables.yml']
+  pull_request:
+    types: [edited]
+  workflow_dispatch:
+
+jobs:
+  suggest-analysis:
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
+    uses: nfdi4health/datashield-workflows/.github/workflows/datashield-analysis-suggest.yml@v1
+    with:
+      plan-file: config/analysis-plan.yml
+      variables-file: config/variables.yml
+      subscription-logins: ''
+    secrets:
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+

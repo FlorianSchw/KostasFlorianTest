@@ -1,0 +1,14 @@
+.Rproj.user
+
+.Renviron
+ 
+results/figures/*
+!results/figures/placeholder.txt
+  
+results/tables/*
+!results/tables/placeholder.txt
+.Rhistory
+.RData
+.httr-oauth
+.DS_Store
+.quarto
