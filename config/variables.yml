@@ -1,0 +1,76 @@
+# Written by dsAnalysis::initVariables() on 2026-12-08 from the servers' metadata.
+# The analysis plan (config/analysis-plan.yml) builds on these variables. Its
+# content and this file's (names, labels, categories, ranges, which study has
+# what) are sent to the Claude API by the datashield-analysis-suggest workflow.
+# Fill in empty labels freely: a re-run keeps them, but not comments.
+# range: the pooled 25% and 75% quantiles, not the minimum and maximum.
+
+variables:
+  - name: "LAB_TSC"
+    label: ""
+    type: continuous
+    range: [5.07, 6.53]
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "LAB_TRIG"
+    label: ""
+    type: continuous
+    range: [1, 3.08]
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "LAB_HDL"
+    label: ""
+    type: continuous
+    range: [1.29, 1.87]
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "LAB_GLUC_ADJUSTED"
+    label: ""
+    type: continuous
+    range: [5.15, 6.96]
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "PM_BMI_CONTINUOUS"
+    label: ""
+    type: continuous
+    range: [24.08, 30.57]
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "DIS_CVA"
+    label: ""
+    type: categorical
+    categories:
+      "0": ""
+      "1": ""
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "MEDI_LPD"
+    label: ""
+    type: categorical
+    categories:
+      "0": ""
+      "1": ""
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "DIS_DIAB"
+    label: ""
+    type: categorical
+    categories:
+      "0": ""
+      "1": ""
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "DIS_AMI"
+    label: ""
+    type: categorical
+    categories:
+      "0": ""
+      "1": ""
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "GENDER"
+    label: ""
+    type: categorical
+    categories:
+      "0": ""
+      "1": ""
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]
+  - name: "PM_BMI_CATEGORICAL"
+    label: ""
+    type: categorical
+    categories:
+      "1": ""
+      "2": ""
+      "3": ""
+    studies: ["DEMO_OBIBA_1", "DEMO_OBIBA_2", "DEMO_OBIBA_3"]

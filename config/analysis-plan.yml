@@ -29,12 +29,12 @@ project:
 
 symbol: D                         # as assigned in 01_DS_Login.R
 
-studies: [DEMO_OBIBA_1, DEMO_OBIBA_2, DEMO_OBIBA_3]  # server names as in 01_DS_Login.R
+studies: [DEMO_OBIBA_1, DEMO_OBIBA_2, DEMO_OBIBA_3]
 
 # The server packages installed on the studies, with their versions in
 # quotes, declared once for all of them. initPlanPackages(datasources = conns)
 # writes both entries from your servers.
-packages: {dsBase: "6.3.2"}
+packages: {dsBase: "6.3.5", dsTidyverse: "1.2.1"}
 # Only if a study has other packages or versions: they add to the ones
 # above, or replace a version, for that study only.
 # study-specific-packages:
@@ -92,7 +92,7 @@ steps:
   - id: sensitivity
     title: Sensitivity analysis
     description: "Main model without MEDI_LPD."
-    # studies: [DEMO_OBIBA_1, DEMO_OBIBA_2]   # only these studies (default: all)
+    studies: [DEMO_OBIBA_1, DEMO_OBIBA_2]   # only these studies (default: all)
 
   - id: figures                   # stage 3
     title: Figures
