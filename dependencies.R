@@ -13,4 +13,11 @@ library(dsTidyverse); library(dsTidyverseClient)
 
 #### packages needed by the scripts of the datashield-analysis-suggest workflow
 #### bot-suggest: packages (updated by datashield-analysis-suggest)
+#### Client packages for your studies' server packages (tested)
+library(dsBaseClient)
+library(dsTidyverseClient)
+#### Server packages, only needed for local testing with DSLite
+library(DSLite)
+library(dsBase)
+library(dsTidyverse)
 #### bot-suggest: packages end
