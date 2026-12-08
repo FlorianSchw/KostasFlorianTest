@@ -12,4 +12,9 @@ source(here::here(cfg_login_folder, cfg_login_file))
 #### Step 2: Analysis scripts
 #### the datashield-analysis-suggest workflow lists the scripts from config/analysis-plan.yml here
 #### bot-suggest: scripts (updated by datashield-analysis-suggest)
+source(here::here("R", "02_DataManagement.R"))
+source(here::here("R", "03_DescriptiveStatistics.R"))
+source(here::here("R", "04_MainModel.R"))
+source(here::here("R", "05_SensitivityAnalysis.R"))
+source(here::here("R", "06_Figures.R"))
 #### bot-suggest: scripts end
