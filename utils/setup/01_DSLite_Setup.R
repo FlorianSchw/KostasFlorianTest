@@ -9,14 +9,14 @@ library(dsBaseClient)
 library(dsTidyverseClient)
 
 #### Step 2: Import of mock data files
-load(file = here::here("utils/mock_data/test1", "DEMO_OBIBA_1.rda"))
-load(file = here::here("utils/mock_data/test1", "DEMO_OBIBA_2.rda"))
-load(file = here::here("utils/mock_data/test1", "DEMO_OBIBA_3.rda"))
+load(file = here::here("utils/mock_data/bot-suggest", "DEMO_OBIBA_1.rda"))
+load(file = here::here("utils/mock_data/bot-suggest", "DEMO_OBIBA_2.rda"))
+load(file = here::here("utils/mock_data/bot-suggest", "DEMO_OBIBA_3.rda"))
 
 #### Step 3: Defining the server-side data in a new dslite server
-dslite.server <<- DSLite::newDSLiteServer(tables=list(CNSIM1 = DEMO_OBIBA_1,
-                                                      CNSIM2 = DEMO_OBIBA_2,
-                                                      CNSIM3 = DEMO_OBIBA_3))
+dslite.server <<- DSLite::newDSLiteServer(tables=list(DEMO_OBIBA_1 = DEMO_OBIBA_1,
+                                                      DEMO_OBIBA_2 = DEMO_OBIBA_2,
+                                                      DEMO_OBIBA_3 = DEMO_OBIBA_3))
 
 #### Step 4: Defining the server-side settings
 dslite.server$config(DSLite::defaultDSConfiguration(include=c("dsBase",
@@ -32,9 +32,9 @@ logindata.dslite.data <- data.frame(server = c("DEMO_OBIBA_1",
                                     url = "dslite.server",
                                     user = "",
                                     password = "",
-                                    table = c("CNSIM1",
-                                              "CNSIM2",
-                                              "CNSIM3"),
+                                    table = c("DEMO_OBIBA_1",
+                                              "DEMO_OBIBA_2",
+                                              "DEMO_OBIBA_3"),
                                     options = list(datashield.privacyControlLevel = "permissive"),
                                     driver = "DSLiteDriver")
 
